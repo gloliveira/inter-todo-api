@@ -119,52 +119,6 @@ spring.datasource.url=jdbc:h2:./data/testdb
 ```
 Isso criará um arquivo `testdb.mv.db` no diretório `data/` que persiste entre execuções.
 
-### MySQL
-
-1. Instale e inicie o MySQL
-2. Crie o banco de dados:
-
-```sql
-CREATE DATABASE todo_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-3. Atualize `src/main/resources/application-mysql.properties`:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/todo_db
-spring.datasource.username=root
-spring.datasource.password=sua_senha
-```
-
-4. Execute com o profile MySQL:
-
-```bash
-mvn spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=mysql"
-```
-
-### PostgreSQL
-
-1. Instale e inicie o PostgreSQL
-2. Crie o banco de dados:
-
-```sql
-CREATE DATABASE todo_db;
-```
-
-3. Atualize `src/main/resources/application-postgres.properties`:
-
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/todo_db
-spring.datasource.username=postgres
-spring.datasource.password=sua_senha
-```
-
-4. Execute com o profile PostgreSQL:
-
-```bash
-mvn spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=postgres"
-```
-
 ## Endpoints da API
 
 ### 1. Criar Tarefa
