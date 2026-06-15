@@ -1,0 +1,228 @@
+================================================================================
+                    INTER TODO API - COMANDOS CURL
+================================================================================
+
+BASE URL: http://localhost:8080
+
+================================================================================
+1. CRIAR TAREFA
+================================================================================
+
+curl -X POST http://localhost:8080/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Nova Tarefa",
+    "description": "Descrição da tarefa",
+    "status": "PENDING",
+    "dueDate": "2024-12-31T18:00:00"
+  }'
+
+================================================================================
+2. LISTAR TODAS AS TAREFAS
+================================================================================
+
+curl http://localhost:8080/api/tasks
+
+================================================================================
+3. LISTAR TAREFAS - FILTRO POR STATUS (PENDING)
+================================================================================
+
+curl "http://localhost:8080/api/tasks?status=PENDING"
+
+================================================================================
+4. LISTAR TAREFAS - FILTRO POR STATUS (IN_PROGRESS)
+================================================================================
+
+curl "http://localhost:8080/api/tasks?status=IN_PROGRESS"
+
+================================================================================
+5. LISTAR TAREFAS - FILTRO POR STATUS (COMPLETED)
+================================================================================
+
+curl "http://localhost:8080/api/tasks?status=COMPLETED"
+
+================================================================================
+6. LISTAR TAREFAS - COM PAGINAÇÃO (página 0, 10 itens)
+================================================================================
+
+curl "http://localhost:8080/api/tasks?page=0&size=10"
+
+================================================================================
+7. LISTAR TAREFAS - ORDENAR POR DATA DE CRIAÇÃO
+================================================================================
+
+curl "http://localhost:8080/api/tasks?sortBy=createdAt"
+
+================================================================================
+8. LISTAR TAREFAS - ORDENAR POR DATA DE VENCIMENTO
+================================================================================
+
+curl "http://localhost:8080/api/tasks?sortBy=dueDate"
+
+================================================================================
+9. LISTAR TAREFAS - COMBINADO (Filtro + Paginação + Ordenação)
+================================================================================
+
+curl "http://localhost:8080/api/tasks?status=PENDING&page=0&size=5&sortBy=dueDate"
+
+================================================================================
+10. OBTER TAREFA POR ID (ID=1)
+================================================================================
+
+curl http://localhost:8080/api/tasks/1
+
+================================================================================
+11. OBTER TAREFA POR ID (ID=2)
+================================================================================
+
+curl http://localhost:8080/api/tasks/2
+
+================================================================================
+12. OBTER TAREFA - NÃO ENCONTRADA (ID=999)
+================================================================================
+
+curl http://localhost:8080/api/tasks/999
+
+================================================================================
+13. ATUALIZAR TAREFA (ID=1) - Todos os campos
+================================================================================
+
+curl -X PUT http://localhost:8080/api/tasks/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Tarefa Atualizada",
+    "description": "Descrição atualizada",
+    "status": "IN_PROGRESS",
+    "dueDate": "2024-12-25T18:00:00"
+  }'
+
+================================================================================
+14. ATUALIZAR TAREFA (ID=2) - Apenas Status
+================================================================================
+
+curl -X PUT http://localhost:8080/api/tasks/2 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "COMPLETED"
+  }'
+
+================================================================================
+15. ATUALIZAR TAREFA - NÃO ENCONTRADA (ID=999)
+================================================================================
+
+curl -X PUT http://localhost:8080/api/tasks/999 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Tarefa Inexistente",
+    "status": "PENDING"
+  }'
+
+================================================================================
+16. DELETAR TAREFA (ID=1)
+================================================================================
+
+curl -X DELETE http://localhost:8080/api/tasks/1
+
+================================================================================
+17. DELETAR TAREFA - NÃO ENCONTRADA (ID=999)
+================================================================================
+
+curl -X DELETE http://localhost:8080/api/tasks/999
+
+================================================================================
+18. CRIAR TAREFA - VALIDAÇÃO (Sem Título - Deve retornar erro 400)
+================================================================================
+
+curl -X POST http://localhost:8080/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "description": "Descrição sem título",
+    "status": "PENDING"
+  }'
+
+================================================================================
+19. CRIAR TAREFA - VALIDAÇÃO (Status Inválido - Deve retornar erro 400)
+================================================================================
+
+curl -X POST http://localhost:8080/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Tarefa com Status Inválido",
+    "description": "Descrição",
+    "status": "INVALIDO"
+  }'
+
+================================================================================
+20. CRIAR TAREFA - COM TODOS OS CAMPOS
+================================================================================
+
+curl -X POST http://localhost:8080/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Tarefa Completa",
+    "description": "Esta tarefa tem todos os campos preenchidos",
+    "status": "PENDING",
+    "dueDate": "2024-12-31T23:59:59"
+  }'
+
+================================================================================
+21. CRIAR TAREFA - SEM DATA DE VENCIMENTO
+================================================================================
+
+curl -X POST http://localhost:8080/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Tarefa sem Vencimento",
+    "description": "Esta tarefa não tem data de vencimento",
+    "status": "PENDING"
+  }'
+
+================================================================================
+CÓDIGOS DE STATUS HTTP ESPERADOS
+================================================================================
+
+200 OK              - Requisição bem-sucedida (GET, PUT)
+201 CREATED         - Recurso criado com sucesso (POST)
+204 NO CONTENT      - Recurso deletado com sucesso (DELETE)
+400 BAD REQUEST     - Dados inválidos ou incompletos
+404 NOT FOUND       - Recurso não encontrado
+500 INTERNAL ERROR  - Erro interno do servidor
+
+================================================================================
+PARÂMETROS DE QUERY
+================================================================================
+
+status    - Filtrar por status: PENDING, IN_PROGRESS, COMPLETED
+page      - Número da página (começa em 0)
+size      - Quantidade de itens por página (máximo: 100)
+sortBy    - Ordenar por: createdAt ou dueDate
+
+Exemplo completo:
+http://localhost:8080/api/tasks?status=PENDING&page=0&size=10&sortBy=dueDate
+
+================================================================================
+VALORES VÁLIDOS PARA STATUS
+================================================================================
+
+PENDING      - Tarefa pendente
+IN_PROGRESS  - Tarefa em andamento
+COMPLETED    - Tarefa concluída
+
+================================================================================
+FORMATO DE DATA
+================================================================================
+
+ISO 8601: YYYY-MM-DDTHH:mm:ss
+Exemplo: 2024-12-31T18:00:00
+
+================================================================================
+TAREFAS DE EXEMPLO PRÉ-CARREGADAS
+================================================================================
+
+ID 1: Implementar autenticacao (PENDING)
+ID 2: Documentar API (IN_PROGRESS)
+ID 3: Testes unitarios (COMPLETED)
+ID 4: Otimizar queries (PENDING)
+ID 5: Deploy em producao (IN_PROGRESS)
+
+================================================================================
